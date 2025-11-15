@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy Tính Bỏ Túi</title>
+    
+    <style>
+        /* CSS đã được gộp vào đây */
+        :root {
+            /* Định nghĩa các biến màu */
+            --bg-color: #f0f0f0; /* Màu nền tổng thể */
+            --calculator-bg: #ffffff; /* Màu nền máy tính */
+            --display-bg: #323232; /* Màu nền màn hình */
+            --display-text: #ffffff; /* Màu chữ màn hình */
+            --btn-color: #f9f9f9; /* Màu nền nút thường */
+            --btn-text: #323232; /* Màu chữ nút thường */
+            --equals-bg: #b69880; /* Màu nền nút bằng (=) */
+            --equals-hover: #a1846b; /* Màu nền nút bằng khi hover */
+            --shadow-color: rgba(0, 0, 0, 0.1); /* Màu đổ bóng */
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        
+        /* Khối máy tính chính */
+        .calculator {
+            width: 300px; /* Chiều rộng cố định */
+            padding: 20px;
+            border-radius: 30px; /* Góc bo tròn lớn */
+            background-color: var(--calculator-bg);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        /* Màn hình hiển thị */
+        .display {
+            width: 100%;
+            height: 80px;
+            margin-bottom: 15px;
+            padding: 10px 20px;
+            background-color: var(--display-bg);
+            color: var(--display-text);
+            font-size: 40px;
+            text-align: right;
+            border: none;
+            border-radius: 15px; /* Góc bo tròn cho màn hình */
+            outline: none;
+            pointer-events: none; /* Không cho phép tương tác trực tiếp */
+            box-shadow: inset 0 2px 5px var(--shadow-color);
+        }
+        
+        /* Bàn phím nút */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 cột bằng nhau */
+            gap: 12px;
+        }
+        
+        /* Kiểu chung cho tất cả các nút */
+        .btn {
+            padding: 15px 0;
+            font-size: 20px;
+            background-color: var(--btn-color);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            background-color: #ededed;
+        }
+        
+        .btn:active {
+            box-shadow: 0 2px 4px var(--shadow-color);
+            transform: translateY(2px);
+        }
+        
+        /* Điều chỉnh vị trí nút 0 và = để giống hình hơn */
+        .buttons .zero-btn {
+            /* Nút 0 chiếm 1 cột */
+            grid-column: span 1; 
+        }
+        
+        .buttons .equals {
+            /* Nút bằng nằm dưới cùng, chiếm 3 cột cuối */
+            grid-column: 2 / span 3;
+            background-color: var(--equals-bg);
+            color: var(--display-text);
+        }
+        
+        .equals:hover {
+            background-color: var(--equals-hover);
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" class="display" value="0" readonly>
+        
+        <div class="buttons">
+            <button class="btn clear" onclick="clearDisplay()">C</button>
+            <button class="btn delete" onclick="deleteLast()">DEL</button>
+            <button class="btn operator" onclick="appendInput('.')">.</button>
+            <button class="btn operator" onclick="appendInput('/')">÷</button>
+            
+            <button class="btn number" onclick="appendInput('7')">7</button>
+            <button class="btn number" onclick="appendInput('8')">8</button>
+            <button class="btn number" onclick="appendInput('9')">9</button>
+            <button class="btn operator" onclick="appendInput('*')">×</button>
+            
+            <button class="btn number" onclick="appendInput('4')">4</button>
+            <button class="btn number" onclick="appendInput('5')">5</button>
+            <button class="btn number" onclick="appendInput('6')">6</button>
+            <button class="btn operator" onclick="appendInput('-')">-</button>
+            
+            <button class="btn number" onclick="appendInput('1')">1</button>
+            <button class="btn number" onclick="appendInput('2')">2</button>
+            <button class="btn number" onclick="appendInput('3')">3</button>
+            <button class="btn operator" onclick="appendInput('+')">+</button>
+            
+            <button class="btn number zero-btn" onclick="appendInput('0')">0</button>
+            <button class="btn equals" onclick="calculateResult()">=</button>
+        </div>
+    </div>
+
+    <script src="./btap_vd2.js"></script>
+</body>
+</html>
